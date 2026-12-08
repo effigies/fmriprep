@@ -103,7 +103,6 @@ ENV FSLDIR="/app/.pixi/envs/dev"
 
 FROM base AS fmriprep
 
-# Keep synced with wrapper's PKG_PATH
 COPY --link --from=build /app/.pixi/envs/fmriprep /app/.pixi/envs/fmriprep
 COPY --link --from=build /shell-hook.sh /shell-hook.sh
 RUN cat /shell-hook.sh >> $HOME/.bashrc
