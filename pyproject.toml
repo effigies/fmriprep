@@ -237,16 +237,13 @@ UV_INDEX_STRATEGY = "unsafe-best-match"
 NO_ET = "1"
 
 [tool.pytest.ini_options]
-minversion = "6"
+strict = true
 testpaths = ["fmriprep"]
 log_level = "INFO"
-xfail_strict = true
 norecursedirs = [".git"]
 addopts = [
   "-svx",
   "-ra",
-  "--strict-config",
-  "--strict-markers",
   "--doctest-modules",
   # Config pytest-cov
   "--cov=fmriprep",
@@ -256,7 +253,6 @@ addopts = [
 doctest_optionflags = "ALLOW_UNICODE NORMALIZE_WHITESPACE ELLIPSIS"
 env = "PYTHONHASHSEED=0"
 filterwarnings = ["ignore::DeprecationWarning"]
-junit_family = "xunit2"
 
 [tool.ruff]
 line-length = 99
@@ -337,6 +333,6 @@ source = [
 ]
 
 [tool.coverage.report]
-exclude-also = [
+exclude_also = [
   "if .*TYPE_CHECKING:",
 ]
