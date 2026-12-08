@@ -6,14 +6,15 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      # Check for updates to GitHub Actions every week
-      interval: "weekly"
+      # Check for updates to GitHub Actions every quarter
+      interval: "quarterly"
+    # The first matching group wins, so pixi-lock-action precedes the catch-all
     groups:
-      actions-infrastructure:
+      pixi-lock-action:
         patterns:
-          - "actions/*"
-      docker:
+          - "nipreps/pixi-lock-action*"
+      actions:
         patterns:
-          - "docker/*"
+          - "*"
     cooldown:
       default-days: 7
