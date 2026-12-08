@@ -204,7 +204,7 @@ exclude = ".*"
 
 # Pre-release tests; other test environments are managed with pixi
 [tool.tox]
-requires = ["tox>=4.21"]
+requires = ["tox>=4.22", "tox-uv"]
 env_list = ["py313-pre", "py314-pre", "py315-pre"]
 skip_missing_interpreters = true
 
@@ -212,6 +212,7 @@ skip_missing_interpreters = true
 description = "Pytest with coverage against pre-release dependencies"
 pip_pre = true
 pass_env = [
+    "TEMPLATEFLOW_HOME",
     "PYTHON_GIL",
     # Pass user color preferences through
     "PY_COLORS",
@@ -220,7 +221,7 @@ pass_env = [
     "CLICOLOR",
     "CLICOLOR_FORCE",
 ]
-extras = ["test"]
+dependency_groups = ["test"]
 commands_pre = [["python", "scripts/fetch_templates.py"]]
 commands = [[
     "pytest",
@@ -231,7 +232,6 @@ commands = [[
 ]]
 
 [tool.tox.env_run_base.set_env]
-PIP_EXTRA_INDEX_URL = "https://pypi.anaconda.org/scientific-python-nightly-wheels/simple"
 UV_INDEX = "https://pypi.anaconda.org/scientific-python-nightly-wheels/simple"
 UV_INDEX_STRATEGY = "unsafe-best-match"
 NO_ET = "1"
