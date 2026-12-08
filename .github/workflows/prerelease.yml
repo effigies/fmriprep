@@ -26,6 +26,9 @@ permissions:
 
 jobs:
   test:
+    permissions:
+      contents: read
+      issues: write
     # Check each supported Python against pre-release dependencies
     runs-on: ubuntu-latest
     strategy:
@@ -38,11 +41,10 @@ jobs:
           submodules: recursive
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/templateflow
           key: templateflow-v1
-          lookup-only: true
       - name: Install the latest version of uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
@@ -59,7 +61,7 @@ jobs:
       - name: Create issue
         # Workflows triggered by schedule only notify the workflow creator
         # So let's open an issue to make sure this is visible to all
-        if: ${{ steps.pre.outcome != 'success' }}
+        if: ${{ failure() }}
         uses: JasonEtco/create-an-issue@1b14a70e4d8dc185e5cc76d3bec9eab20257b2c5 # v2.9.2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -71,5 +73,5 @@ jobs:
           update_existing: true
           search_existing: open
       - name: Return failure
-        if: ${{ steps.pre.outcome != 'success' }}
+        if: ${{ failure() }}
         run: exit 1
