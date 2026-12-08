@@ -17,6 +17,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Image Recognition",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -26,19 +27,23 @@ dependencies = [
     "looseversion >= 1.3",
     "matplotlib >= 3.10",
     "nibabel >= 5.3.0",
+    "nilearn >= 0.11.1",
     "nipype >= 1.12.0",
     "nireports >= 25.3.0",
     "nitime >= 0.12",
     "nitransforms >= 25.0.1",
     "niworkflows >= 1.17.0",
-    "numpy >= 2.2",
+    "numpy >= 2.3",
     "packaging >= 24.2",
     "pandas >= 2.3",
     "psutil >= 6.1.0",
     "pybids >= 0.21",
+    "pyyaml >= 6.0.2",
     "requests >= 2.32.4",
+    "scikit-image >= 0.25",
     "scipy >= 1.15",
     "sdcflows >= 2.18.0",
+    "seaborn >= 0.13.2",
     "smriprep >= 0.21.0",
     "tedana >= 26.0.0",
     "templateflow >= 25.0",
@@ -64,12 +69,7 @@ doc = [
     "sphinx-argparse !=0.5.0",
     "sphinx_rtd_theme>=0.5.2",
 ]
-dev = [
-    "ruff",
-    "pre-commit",
-]
 duecredit = ["duecredit"]
-resmon = []
 container = [
     "fmriprep[telemetry]",
     # templateflow extras
@@ -80,21 +80,18 @@ telemetry = [
     "migas >= 0.5.1",
     "sentry-sdk >= 2.13.0",
 ]
-test = [
-    "coverage[toml] >= 7.6.2",
-    "pytest >= 8.3.3",
-    "pytest-cov >= 6.0.0",
-    "pytest-env >= 1.1.4",
-    "pytest-xdist >= 3.7.0",
-]
-maint = [
-    "fuzzywuzzy",
-    "python-Levenshtein",
-]
 # Aliases
 docs = ["fmriprep[doc]"]
-tests = ["fmriprep[test]"]
-all = ["fmriprep[doc,maint,telemetry,test]"]
+all = ["fmriprep[telemetry]"]
+
+[dependency-groups]
+test = [
+    "coverage >= 7.18",
+    "pytest >= 9.2",
+    "pytest-cov >= 7.1",
+    "pytest-env >= 1.9",
+    "pytest-xdist >= 3.8",
+]
 
 [project.scripts]
 fmriprep = "fmriprep.cli.run:main"
@@ -133,12 +130,12 @@ FSLDIR = "$CONDA_PREFIX"
 
 [tool.pixi.environments]
 default = ["production", "conda"]  # "bare-metal"
-dev = ["test", "conda"]
+dev = ["test", "conda", "dev"]
 min = ["test", "conda", "min"]
 # Use "fmriprep" feature for container environment, so it is identifiable
 fmriprep = ["production", "container", "telemetry", "conda"]
 # CI
-# py314 = ["test", "py314"]
+py314 = ["test", "py314"]
 
 [tool.pixi.pypi-dependencies]
 fmriprep = { path = ".", editable = true }
@@ -151,13 +148,16 @@ fmriprep = { path = ".", editable = false }
 fetch-templates = "python scripts/fetch_templates.py"
 test = { cmd = "pytest --cov-report term-missing --durations=20 --durations-min=1.0 -n auto", depends-on = ["fetch-templates"], env = { NO_ET = "1" } }
 
+[tool.pixi.feature.dev.dependencies]
+python = ">=3.15"
+
 [tool.pixi.feature.min]
 solve-strategy = "lowest-direct"
 [tool.pixi.feature.min.dependencies]
 python = "3.13.*"
 
-# [tool.pixi.feature.py314.dependencies]
-# python = "3.14.*"
+[tool.pixi.feature.py314.dependencies]
+python = "3.14.*"
 
 [tool.pixi.feature.conda.dependencies]
 ants = ">=2.6"
@@ -172,17 +172,19 @@ fsl-miscmaths = ">=2412.4"
 fsl-topup = ">=2203.5"
 graphviz = ">=12.2"
 pandoc = ">=3.7"
-# Installed from conda as dependencies of conda packages; keep in sync with
-# project.dependencies so the min environment can resolve with lowest-direct
+# Installed from conda; keep in sync with project.dependencies so the min
+# environment can resolve with lowest-direct
 nibabel = ">=5.3"
-numpy = ">=2.2"
+numpy = ">=2.3"
 packaging = ">=24.2"
+pyyaml = ">=6.0.2"
 scipy = ">=1.15"
 matplotlib = ">=3.10"
 pandas = ">=2.3"
 nitime = ">=0.12"
-# Indirect dependencies, but built against numpy and scipy
+# Other direct dependencies, built against numpy
 scikit-image = ">=0.25"
+# Indirect dependencies, but built against numpy
 scikit-learn = ">=1.6"
 
 [tool.pixi.feature.container.dependencies]
