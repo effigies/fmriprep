@@ -6,7 +6,7 @@ Installation
 There are two ways to install *fMRIPrep*:
 
 * using container technologies (RECOMMENDED); or
-* within a `Manually Prepared Environment (Python 3.10+)`_, also known as
+* within a `Manually Prepared Environment (Python 3.13+)`_, also known as
   *bare-metal installation*.
 
 The ``fmriprep`` command-line adheres to the `BIDS-Apps recommendations
@@ -52,7 +52,7 @@ Then run the ``fmriprep-docker`` command-line as if you were running
   $ fmriprep-docker <input_bids_path> <derivatives_path> <analysis_level> <named_options>
 
 
-Manually Prepared Environment (Python 3.10+)
+Manually Prepared Environment (Python 3.13+)
 ============================================
 
 .. warning::
@@ -66,7 +66,7 @@ A relatively interpretable description of how your environment can be set-up
 is found in the `Dockerfile <https://github.com/nipreps/fmriprep/blob/master/Dockerfile>`_.
 As an additional installation setting, FreeSurfer requires a license file (see :ref:`fs_license`).
 
-On a functional Python 3.10 (or above) environment with ``pip`` installed,
+On a functional Python 3.13 (or above) environment with ``pip`` installed,
 *fMRIPrep* can be installed using the habitual command ::
 
     $ python -m pip install fmriprep
@@ -78,19 +78,19 @@ Check your installation with the ``--version`` argument ::
 
 External Dependencies
 ---------------------
-*fMRIPrep* is written using Python 3.8 (or above), and is based on
+*fMRIPrep* is written using Python 3.13 (or above), and is based on
 nipype_.
 
 *fMRIPrep* requires some other neuroimaging software tools that are
 not handled by the Python's packaging system (Pypi) used to deploy
 the ``fmriprep`` package:
 
-- FSL_ (version 6.0.7.7)
-- ANTs_ (version 2.5.1)
-- AFNI_ (version 24.0.05)
+- FSL_ (BET, FAST, FLIRT, MCFLIRT, FUGUE, TOPUP and ``fslmaths`` components)
+- ANTs_ (version 2.6.5)
+- AFNI_ (version 25.2.09)
 - FreeSurfer_ (version 7.3.2)
-- `bids-validator <https://github.com/bids-standard/bids-validator>`_ (version 1.14.0)
-- `connectome-workbench <https://www.humanconnectome.org/software/connectome-workbench>`_ (version 1.5.0)
+- `bids-validator <https://github.com/bids-standard/bids-validator>`_ (version 1.14.10)
+- `connectome-workbench <https://www.humanconnectome.org/software/connectome-workbench>`_ (version 2.2.1)
 
 Not running on a local machine? - Data transfer
 ===============================================
